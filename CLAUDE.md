@@ -43,6 +43,7 @@ PowerShell, from the repo root (in Bash use `./gradlew`).
 
 - Material 3 components only.
 - Colors only from `MaterialTheme.colorScheme`; hex colors only in `ui/theme/Color.kt`. Dynamic color is off.
+- Set every Material 3 color role in both the light and dark schemes; a role left out falls back to the default purple.
 - Spacing scale: `xs` 4, `s` 8, `m` 12, `l` 16, `xl` 24, `xxl` 32 dp. Define it once in `ui/theme` with a `CompositionLocal`, read it as `MaterialTheme.spacing.l`, and use the names, never the numbers.
 - `dp` for sizes, `sp` for text. No fixed height on text.
 - Every user-facing string is in `values/strings.xml`, with a Hebrew translation in `values-he`.
