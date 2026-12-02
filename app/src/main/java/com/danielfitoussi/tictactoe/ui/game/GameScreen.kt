@@ -16,8 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.danielfitoussi.tictactoe.R
@@ -39,6 +41,7 @@ fun GameScreen(
     modifier: Modifier = Modifier,
 ) {
     val result = gameResult(board)
+    val gameOver = result != GameResult.InProgress
 
     Column(
         modifier = modifier
@@ -63,16 +66,26 @@ fun GameScreen(
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Board(
                 board = board,
-                gameOver = result != GameResult.InProgress,
+                gameOver = gameOver,
                 onCellClick = onCellClick,
                 modifier = Modifier.weight(1f, fill = false),
             )
         }
 
-        if (result != GameResult.InProgress) {
-            Button(onClick = onPlayAgain) {
-                Text(text = stringResource(R.string.play_again))
-            }
+        // Always in the layout, so the board keeps the same size. While the game is going it is
+        // invisible, disabled and removed from the accessibility tree (screen readers skip it).
+        Button(
+            onClick = onPlayAgain,
+            enabled = gameOver,
+            modifier = if (gameOver) {
+                Modifier
+            } else {
+                Modifier
+                    .alpha(0f)
+                    .clearAndSetSemantics {}
+            },
+        ) {
+            Text(text = stringResource(R.string.play_again))
         }
     }
 }
