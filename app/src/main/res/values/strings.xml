@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">TicTacToe</string>
+    <string name="player_x">X</string>
+    <string name="player_o">O</string>
+    <string name="turn_status">%1$s\'s turn</string>
+    <string name="win_status">%1$s wins</string>
+    <string name="draw_status">It\'s a draw</string>
+    <string name="play_again">Play again</string>
 </resources>

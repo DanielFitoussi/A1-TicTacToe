@@ -15,3 +15,24 @@ Assignment 1, Tic Tac Toe. Each entry records a case where the agent's output wa
 - How it was noticed: I read the plan in plan mode before approving it.
 - The fix: I asked the agent to set every role in both schemes before writing the code.
 - Rule added to CLAUDE.md: "Set every Material 3 color role in both the light and dark schemes; a role left out falls back to the default purple."
+
+## 3. UI reading board characters
+- What was created: the first GameScreen plan had `Cell` check `board[index] == '-'` to decide the mark and whether the cell is enabled.
+- Why it is wrong: the UI then depends on how the board is encoded ('X', 'O', '-'). If the encoding changes, the screen breaks. The logic belongs in Game.kt, and the UI should only ask it.
+- How it was noticed: I read the plan in plan mode before approving it.
+- The fix: I asked the agent to add `cellOwner(board, index): Player?` to Game.kt, with a unit test, and use it in `Cell`.
+- Rule added to CLAUDE.md: "The UI reads the board only through functions in Game.kt (never `board[i]` or a character like '-'); add a function there if one is missing."
+
+## 4. Previews without a Surface
+- What was created: the two GameScreen previews, which called `GameScreen` inside `TicTacToeTheme` only.
+- Why it is wrong: GameScreen draws no background, so the preview paints white behind it. In the Dark preview the status text is black on white and does not follow the theme.
+- How it was noticed: I looked at the Dark preview.
+- The fix: I asked the agent to wrap the GameScreen call in each preview in a `Surface` inside `TicTacToeTheme`, without changing GameScreen.
+- Rule added to CLAUDE.md: "Every preview wraps its content in `TicTacToeTheme` and a `Surface`."
+
+## 5. Change outside the approved plan
+- What was created: `widthIn(max = 400.dp)` on the board in GameScreen.kt, which was not in the approved plan.
+- Why it is wrong: CLAUDE.md says to add nothing beyond the brief and SPEC.md, and I must be able to explain every line. The agent decided on its own that the board needed a width limit. It works on the tablet preview, so the code stays, but it should have been asked about first.
+- How it was noticed: I read the diff.
+- The fix: I kept the code and logged it here.
+- Rule added to CLAUDE.md: "Do not add anything outside the approved plan. If it seems needed, stop and ask first."

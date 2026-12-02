@@ -57,6 +57,25 @@ class GameTest {
     }
 
     @Test
+    fun cellOwnerOfEmptyCellIsNull() {
+        assertEquals(null, cellOwner(EMPTY_BOARD, 4))
+    }
+
+    @Test
+    fun cellOwnerReturnsWhoPlayed() {
+        val board = play(0, 1)
+        assertEquals(Player.X, cellOwner(board, 0))
+        assertEquals(Player.O, cellOwner(board, 1))
+        assertEquals(null, cellOwner(board, 2))
+    }
+
+    @Test
+    fun cellOwnerOutsideBoardIsNull() {
+        assertEquals(null, cellOwner(EMPTY_BOARD, -1))
+        assertEquals(null, cellOwner(EMPTY_BOARD, 9))
+    }
+
+    @Test
     fun noMovesAfterGameEnded() {
         val board = play(0, 3, 1, 4, 2) // X already won
         assertEquals(board, playMove(board, 8))

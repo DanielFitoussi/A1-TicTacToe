@@ -1,0 +1,167 @@
+package com.danielfitoussi.tictactoe.ui.game
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.danielfitoussi.tictactoe.R
+import com.danielfitoussi.tictactoe.game.GameResult
+import com.danielfitoussi.tictactoe.game.Player
+import com.danielfitoussi.tictactoe.game.cellOwner
+import com.danielfitoussi.tictactoe.game.currentPlayer
+import com.danielfitoussi.tictactoe.game.gameResult
+import com.danielfitoussi.tictactoe.ui.theme.ThemePreviews
+import com.danielfitoussi.tictactoe.ui.theme.TicTacToeTheme
+import com.danielfitoussi.tictactoe.ui.theme.spacing
+
+// Stateless: it only draws the board it is given and reports taps upward.
+@Composable
+fun GameScreen(
+    board: String,
+    onCellClick: (Int) -> Unit,
+    onPlayAgain: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val result = gameResult(board)
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(MaterialTheme.spacing.l),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xl),
+    ) {
+        Text(
+            text = when (result) {
+                GameResult.InProgress ->
+                    stringResource(R.string.turn_status, playerText(currentPlayer(board)))
+                is GameResult.Win ->
+                    stringResource(R.string.win_status, playerText(result.player))
+                GameResult.Draw -> stringResource(R.string.draw_status)
+            },
+            style = MaterialTheme.typography.headlineMedium,
+        )
+
+        Board(
+            board = board,
+            gameOver = result != GameResult.InProgress,
+            onCellClick = onCellClick,
+        )
+
+        if (result != GameResult.InProgress) {
+            Button(onClick = onPlayAgain) {
+                Text(text = stringResource(R.string.play_again))
+            }
+        }
+    }
+}
+
+// 3 rows of 3 cells. The cell at row r, column c has index r * 3 + c.
+@Composable
+private fun Board(
+    board: String,
+    gameOver: Boolean,
+    onCellClick: (Int) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .widthIn(max = 400.dp)
+            .fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s),
+    ) {
+        for (row in 0..2) {
+            Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s)) {
+                for (column in 0..2) {
+                    val index = row * 3 + column
+                    Cell(
+                        board = board,
+                        index = index,
+                        gameOver = gameOver,
+                        onClick = { onCellClick(index) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .aspectRatio(1f),
+                    )
+                }
+            }
+        }
+    }
+}
+
+// One square. It can be tapped only while it is empty and the game is still going.
+@Composable
+private fun Cell(
+    board: String,
+    index: Int,
+    gameOver: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val owner = cellOwner(board, index)
+
+    Surface(
+        onClick = onClick,
+        enabled = owner == null && !gameOver,
+        modifier = modifier,
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (owner != null) {
+                Text(
+                    text = playerText(owner),
+                    style = MaterialTheme.typography.displayMedium,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun playerText(player: Player): String = when (player) {
+    Player.X -> stringResource(R.string.player_x)
+    Player.O -> stringResource(R.string.player_o)
+}
+
+// X has 2 marks and O has 1, so it is O's turn and there is no Play again button.
+@ThemePreviews
+@Composable
+private fun GameScreenInProgressPreview() {
+    TicTacToeTheme {
+        Surface {
+            GameScreen(board = "XO--X----", onCellClick = {}, onPlayAgain = {})
+        }
+    }
+}
+
+// X has the top row: the result shows and Play again appears.
+@ThemePreviews
+@Composable
+private fun GameScreenFinishedPreview() {
+    TicTacToeTheme {
+        Surface {
+            GameScreen(board = "XXXOO----", onCellClick = {}, onPlayAgain = {})
+        }
+    }
+}

@@ -28,6 +28,13 @@ fun currentPlayer(board: String): Player {
     return if (xCount == oCount) Player.X else Player.O
 }
 
+// Who has a mark in this cell? null if the cell is empty (or the index is off the board).
+fun cellOwner(board: String, index: Int): Player? = when (board.getOrNull(index)) {
+    'X' -> Player.X
+    'O' -> Player.O
+    else -> null
+}
+
 // Looks for a line with three equal marks (win), then for a full board (draw).
 fun gameResult(board: String): GameResult {
     for (line in winningLines) {

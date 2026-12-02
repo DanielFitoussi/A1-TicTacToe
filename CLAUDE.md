@@ -37,6 +37,7 @@ PowerShell, from the repo root (in Bash use `./gradlew`).
 - State uses `remember` / `rememberSaveable` with state hoisting. No ViewModel.
 - Rotation must not reset the board. `rememberSaveable` holds only simple values (a String or Ints), never objects, and no `Saver`. Do not use `android:configChanges` or lock orientation.
 - Derive turn and winner from the board; never store them.
+- The UI reads the board only through functions in Game.kt (never `board[i]` or a character like '-'); add a function there if one is missing.
 - Kotlin: prefer `val` over `var`; never use `!!`.
 
 ## UI rules (lecture 4)
@@ -51,12 +52,14 @@ PowerShell, from the repo root (in Bash use `./gradlew`).
 - `start` / `end`, never `left` / `right`.
 - Touch targets at least 48dp.
 - Every component has previews: light, dark, Hebrew, font scale 200%.
+- Every preview wraps its content in `TicTacToeTheme` and a `Surface`, so the background and text colors follow the theme (dark previews otherwise show white behind black text).
 
 ## Workflow
 
 - `SPEC.md` is committed before the first app code. Until it is, do not write app code.
 - Do not commit, push or tag unless asked.
 - Do not add dependencies or change versions without asking.
+- Do not add anything outside the approved plan. If it seems needed, stop and ask first.
 - The students must be able to explain every line without the agent: keep code simple and class-level, add nothing beyond the brief and `SPEC.md`, and explain each change.
 - `REVIEW_LOG.md` needs at least 4 entries (said in class; the brief says 3). When your output turns out wrong, remind the user to log it with five fields: what was created, why it is wrong, how it was noticed, the fix, the rule added to this file. Add that rule here.
 - Never commit secrets (`google-services.json`, signing keys).
