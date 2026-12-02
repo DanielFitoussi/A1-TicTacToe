@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">איקס עיגול</string>
+    <string name="player_x">X</string>
+    <string name="player_o">O</string>
+    <string name="turn_status">התור של %1$s</string>
+    <string name="win_status">%1$s ניצח</string>
+    <string name="draw_status">תיקו</string>
+    <string name="play_again">שחקו שוב</string>
+</resources>

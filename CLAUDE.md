@@ -47,7 +47,7 @@ PowerShell, from the repo root (in Bash use `./gradlew`).
 - Set every Material 3 color role in both the light and dark schemes; a role left out falls back to the default purple.
 - Spacing scale: `xs` 4, `s` 8, `m` 12, `l` 16, `xl` 24, `xxl` 32 dp. Define it once in `ui/theme` with a `CompositionLocal`, read it as `MaterialTheme.spacing.l`, and use the names, never the numbers.
 - `dp` for sizes, `sp` for text. No fixed height on text.
-- Every user-facing string is in `values/strings.xml`, with a Hebrew translation in `values-he`.
+- Every user-facing string is in `values/strings.xml`, with a Hebrew translation in `values-iw` (not `values-he`: the runtime looks up the legacy code `iw`, so `values-he` shows English on a Hebrew device, and the Android Studio preview hides this).
 - Modifier order: size, then clickable, then padding.
 - `start` / `end`, never `left` / `right`.
 - The game board is always left to right, in every language, because it stands for a physical board: wrap `Board` in `CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr)`. Text and buttons follow the language.

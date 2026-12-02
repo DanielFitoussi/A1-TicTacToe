@@ -43,3 +43,10 @@ Assignment 1, Tic Tac Toe. Each entry records a case where the agent's output wa
 - How it was noticed: I rotated the emulator to landscape.
 - The fix: remove `verticalScroll` and give the board the space left after the status and the button (`weight(1f, fill = false)` with `aspectRatio(1f, matchHeightConstraintsFirst = true)`), keeping `widthIn(max = 400.dp)` and the square cells. `fillMaxWidth()` was dropped from the board because it fixed the width and stopped the board from shrinking to the height. A landscape line was added to `@ThemePreviews`.
 - Rule added to CLAUDE.md: "`verticalScroll` is not a fix for layout that does not fit. The status, the whole board and the main button must fit on screen without scrolling in portrait and landscape on a phone: give the board the space left after the other items, keep the cells square, and check the landscape and 200% font previews before calling a screen done."
+
+## 7. Hebrew strings in values-he showed English on a Hebrew device
+- What was created: `res/values-he/strings.xml` with the Hebrew translation, following the `values-he` name in CLAUDE.md (from the lecture 4 notes).
+- Why it is wrong: the Android runtime looks up Hebrew resources under the legacy code `iw`, so a `values-he` folder is never matched. The app showed English on an emulator set to Hebrew (Israel). The Android Studio Hebrew preview still showed Hebrew, so it hid the problem. Lint also passed.
+- How it was noticed: I ran the app on the emulator with the system language set to Hebrew and saw English text. The agent then used adb and aapt2: the APK had our strings only under `he`, while the libraries' strings were under `iw`, and the label for `iw` resolved to English.
+- The fix: rename the folder to `values-iw` (same file contents), reinstall, and check on the emulator that the status and the Play again button show Hebrew.
+- Rule added to CLAUDE.md: "Every user-facing string is in `values/strings.xml`, with a Hebrew translation in `values-iw` (not `values-he`: the runtime looks up the legacy code `iw`, so `values-he` shows English on a Hebrew device, and the Android Studio preview hides this)."
