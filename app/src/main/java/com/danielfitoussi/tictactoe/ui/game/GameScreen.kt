@@ -16,9 +16,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.danielfitoussi.tictactoe.R
 import com.danielfitoussi.tictactoe.game.GameResult
@@ -59,11 +62,14 @@ fun GameScreen(
             style = MaterialTheme.typography.headlineMedium,
         )
 
-        Board(
-            board = board,
-            gameOver = result != GameResult.InProgress,
-            onCellClick = onCellClick,
-        )
+        // The board stands for a physical board, so it is left to right in every language.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Board(
+                board = board,
+                gameOver = result != GameResult.InProgress,
+                onCellClick = onCellClick,
+            )
+        }
 
         if (result != GameResult.InProgress) {
             Button(onClick = onPlayAgain) {
@@ -132,6 +138,10 @@ private fun Cell(
                 Text(
                     text = playerText(owner),
                     style = MaterialTheme.typography.displayMedium,
+                    color = when (owner) {
+                        Player.X -> MaterialTheme.colorScheme.primary
+                        Player.O -> MaterialTheme.colorScheme.tertiary
+                    },
                 )
             }
         }

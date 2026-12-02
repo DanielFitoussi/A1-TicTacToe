@@ -50,6 +50,7 @@ PowerShell, from the repo root (in Bash use `./gradlew`).
 - Every user-facing string is in `values/strings.xml`, with a Hebrew translation in `values-he`.
 - Modifier order: size, then clickable, then padding.
 - `start` / `end`, never `left` / `right`.
+- The game board is always left to right, in every language, because it stands for a physical board: wrap `Board` in `CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr)`. Text and buttons follow the language.
 - Touch targets at least 48dp.
 - Every component has previews: light, dark, Hebrew, font scale 200%.
 - Every preview wraps its content in `TicTacToeTheme` and a `Surface`, so the background and text colors follow the theme (dark previews otherwise show white behind black text).
