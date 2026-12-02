@@ -36,3 +36,10 @@ Assignment 1, Tic Tac Toe. Each entry records a case where the agent's output wa
 - How it was noticed: I read the diff.
 - The fix: I kept the code and logged it here.
 - Rule added to CLAUDE.md: "Do not add anything outside the approved plan. If it seems needed, stop and ask first."
+
+## 6. Scrolling used to hide a layout that does not fit
+- What was created: the step 8 plan for GameScreen said that `verticalScroll` means nothing is cut off in landscape.
+- Why it is wrong: scrolling only makes the overflow reachable. In landscape the board (as wide as the screen, up to 400dp, with square cells) is taller than the screen, so the bottom row and the Play again button are hidden until the player scrolls.
+- How it was noticed: I rotated the emulator to landscape.
+- The fix: remove `verticalScroll` and give the board the space left after the status and the button (`weight(1f, fill = false)` with `aspectRatio(1f, matchHeightConstraintsFirst = true)`), keeping `widthIn(max = 400.dp)` and the square cells. `fillMaxWidth()` was dropped from the board because it fixed the width and stopped the board from shrinking to the height. A landscape line was added to `@ThemePreviews`.
+- Rule added to CLAUDE.md: "`verticalScroll` is not a fix for layout that does not fit. The status, the whole board and the main button must fit on screen without scrolling in portrait and landscape on a phone: give the board the space left after the other items, keep the cells square, and check the landscape and 200% font previews before calling a screen done."

@@ -52,7 +52,8 @@ PowerShell, from the repo root (in Bash use `./gradlew`).
 - `start` / `end`, never `left` / `right`.
 - The game board is always left to right, in every language, because it stands for a physical board: wrap `Board` in `CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr)`. Text and buttons follow the language.
 - Touch targets at least 48dp.
-- Every component has previews: light, dark, Hebrew, font scale 200%.
+- Every component has previews: light, dark, Hebrew, font scale 200%, landscape.
+- `verticalScroll` is not a fix for layout that does not fit. The status, the whole board and the main button must fit on screen without scrolling in portrait and landscape on a phone: give the board the space left after the other items, keep the cells square, and check the landscape and 200% font previews before calling a screen done.
 - Every preview wraps its content in `TicTacToeTheme` and a `Surface`, so the background and text colors follow the theme (dark previews otherwise show white behind black text).
 
 ## Workflow

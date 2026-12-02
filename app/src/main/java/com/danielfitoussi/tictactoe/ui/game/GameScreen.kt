@@ -6,11 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -46,7 +43,6 @@ fun GameScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(MaterialTheme.spacing.l),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xl),
@@ -63,11 +59,13 @@ fun GameScreen(
         )
 
         // The board stands for a physical board, so it is left to right in every language.
+        // It takes the space left after the status and the button (weight), so it always fits.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Board(
                 board = board,
                 gameOver = result != GameResult.InProgress,
                 onCellClick = onCellClick,
+                modifier = Modifier.weight(1f, fill = false),
             )
         }
 
@@ -85,11 +83,13 @@ private fun Board(
     board: String,
     gameOver: Boolean,
     onCellClick: (Int) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
+    // Square: the side is the smallest of the width, 400dp and the height it is given.
     Column(
-        modifier = Modifier
+        modifier = modifier
             .widthIn(max = 400.dp)
-            .fillMaxWidth(),
+            .aspectRatio(1f, matchHeightConstraintsFirst = true),
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s),
     ) {
         for (row in 0..2) {
