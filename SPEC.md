@@ -23,10 +23,10 @@ Two people sharing one phone. Player 1 is X, player 2 is O. They may use dark mo
 Playing against the computer, online play, scores across games, undo, animations, sound, saving the game after the app is closed, board sizes other than 3x3.
 
 ## Done when
-- [ ] `.\gradlew.bat assembleDebug` passes.
-- [ ] Play a game to the end: X wins, O wins and a draw each show the right result, and Play again starts a fresh board.
-- [ ] Rotate the device mid-game: the board and the turn stay the same.
-- [ ] Rotate the device after the game ends: the result and the Play again button stay.
-- [ ] Dark mode: the screen stays readable and uses theme colors.
-- [ ] Hebrew: all text is translated and the layout mirrors correctly.
-- [ ] Font size 200%: nothing is cut off or overlapping, and every button is still tappable.
+- [x] `.\gradlew.bat assembleDebug` passes.
+- [x] Play a game to the end: X wins, O wins and a draw each show the right result, and Play again starts a fresh board.
+- [x] Rotate the device mid-game: the board and the turn stay the same.
+- [x] Rotate the device after the game ends: the result and the Play again button stay.
+- [x] Dark mode: the screen stays readable and uses theme colors.
+- [x] Hebrew: all text is translated and the layout mirrors correctly.
+- [x] Font size 200%: nothing is cut off or overlapping, and every button is still tappable.
