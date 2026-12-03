@@ -33,6 +33,12 @@ class GameTest {
     }
 
     @Test
+    fun oWins() {
+        // O takes 3, 4, 5 (X has 0, 1, 8 and no line)
+        assertEquals(GameResult.Win(Player.O), gameResult(play(0, 3, 1, 4, 8, 5)))
+    }
+
+    @Test
     fun columnWin() {
         // X takes 0, 3, 6
         assertEquals(GameResult.Win(Player.X), gameResult(play(0, 1, 3, 2, 6)))

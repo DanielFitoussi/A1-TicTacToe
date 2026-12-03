@@ -18,10 +18,7 @@ PowerShell, from the repo root (in Bash use `./gradlew`).
 .\gradlew.bat connectedDebugAndroidTest   # instrumented tests, needs a device
 
 # single unit test (class or class.method)
-.\gradlew.bat testDebugUnitTest --tests "com.danielfitoussi.tictactoe.ExampleUnitTest.addition_isCorrect"
-
-# single instrumented test class (keep the quotes)
-.\gradlew.bat connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=com.danielfitoussi.tictactoe.ExampleInstrumentedTest"
+.\gradlew.bat testDebugUnitTest --tests "com.danielfitoussi.tictactoe.game.GameTest.rowWin"
 ```
 
 ## Architecture and build

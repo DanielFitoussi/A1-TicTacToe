@@ -8,6 +8,19 @@ private const val EMPTY_CELL = '-'
 
 enum class Player { X, O }
 
+// The two conversions between a Player and its character on the board, written out
+// so that renaming the enum entries can never change what is stored in the board.
+private fun markOf(player: Player): Char = when (player) {
+    Player.X -> 'X'
+    Player.O -> 'O'
+}
+
+private fun playerOf(mark: Char): Player? = when (mark) {
+    'X' -> Player.X
+    'O' -> Player.O
+    else -> null
+}
+
 sealed interface GameResult {
     data object InProgress : GameResult
     data class Win(val player: Player) : GameResult
@@ -23,24 +36,22 @@ private val winningLines = listOf(
 
 // X plays first, so if both players have the same number of marks it is X's turn.
 fun currentPlayer(board: String): Player {
-    val xCount = board.count { it == 'X' }
-    val oCount = board.count { it == 'O' }
+    val xCount = board.count { it == markOf(Player.X) }
+    val oCount = board.count { it == markOf(Player.O) }
     return if (xCount == oCount) Player.X else Player.O
 }
 
 // Who has a mark in this cell? null if the cell is empty (or the index is off the board).
-fun cellOwner(board: String, index: Int): Player? = when (board.getOrNull(index)) {
-    'X' -> Player.X
-    'O' -> Player.O
-    else -> null
-}
+fun cellOwner(board: String, index: Int): Player? =
+    board.getOrNull(index)?.let { playerOf(it) }
 
 // Looks for a line with three equal marks (win), then for a full board (draw).
 fun gameResult(board: String): GameResult {
     for (line in winningLines) {
         val mark = board[line[0]]
-        if (mark != EMPTY_CELL && mark == board[line[1]] && mark == board[line[2]]) {
-            return GameResult.Win(if (mark == 'X') Player.X else Player.O)
+        val owner = playerOf(mark)
+        if (owner != null && mark == board[line[1]] && mark == board[line[2]]) {
+            return GameResult.Win(owner)
         }
     }
     return if (board.contains(EMPTY_CELL)) GameResult.InProgress else GameResult.Draw
@@ -52,5 +63,5 @@ fun playMove(board: String, index: Int): String {
     if (index !in board.indices) return board
     if (board[index] != EMPTY_CELL) return board
     if (gameResult(board) != GameResult.InProgress) return board
-    return board.substring(0, index) + currentPlayer(board).name + board.substring(index + 1)
+    return board.substring(0, index) + markOf(currentPlayer(board)) + board.substring(index + 1)
 }
